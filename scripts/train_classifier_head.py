@@ -30,7 +30,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="data/raw")
     ap.add_argument("--encoder", default="models/encoder.pt")
-    ap.add_argument("--epochs", type=int, default=50)
+    ap.add_argument("--epochs", type=int, default=1000)
+    ap.add_argument("--patience", type=int, default=50, help="stop after this many epochs with no val F2 improvement")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--out", default="models/classifier_head.pt")
     args = ap.parse_args()
@@ -59,11 +60,27 @@ def main():
     optimizer = torch.optim.Adam(head.parameters(), lr=1e-2)
     loss_fn = nn.CrossEntropyLoss()
 
-    def accuracy(emb, labels):
+    def f2_score(emb, labels):
+        # Recall-weighted (beta=2): a missed poison oak (false negative) is worse
+        # than a false alarm, so recall matters more than precision here.
         with torch.no_grad():
-            return (head(emb.to(device)).argmax(1).cpu() == labels).float().mean().item()
+            preds = head(emb.to(device)).argmax(1).cpu()
+        scores = []
+        for c in range(len(dataset.classes)):
+            tp = ((preds == c) & (labels == c)).sum().item()
+            fp = ((preds == c) & (labels != c)).sum().item()
+            fn = ((preds != c) & (labels == c)).sum().item()
+            precision = tp / (tp + fp) if (tp + fp) else 0.0
+            recall = tp / (tp + fn) if (tp + fn) else 0.0
+            beta2 = 4  # beta=2
+            scores.append(
+                (1 + beta2) * precision * recall / (beta2 * precision + recall)
+                if (precision + recall) else 0.0
+            )
+        return sum(scores) / len(scores)
 
-    best_val_acc = 0.0
+    best_val_f2 = -1.0  # guarantees epoch 1 always saves a checkpoint, even if its F2 is 0.0
+    epochs_without_improvement = 0
     pathlib.Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     for epoch in range(1, args.epochs + 1):
         head.train()
@@ -74,19 +91,27 @@ def main():
         optimizer.step()
 
         head.eval()
-        val_acc = accuracy(val_emb, val_labels)
+        val_f2 = f2_score(val_emb, val_labels)
         if epoch % 5 == 0 or epoch == args.epochs:
-            print(f"epoch {epoch}: train loss {loss.item():.3f} | val acc {val_acc:.3f}")
-        if val_acc >= best_val_acc:
-            best_val_acc = val_acc
+            print(f"epoch {epoch}: train loss {loss.item():.3f} | val F2 {val_f2:.3f}")
+        if val_f2 > best_val_f2:
+            best_val_f2 = val_f2
+            epochs_without_improvement = 0
             torch.save({
                 "encoder_state_dict": encoder.state_dict(),
                 "head_state_dict": head.state_dict(),
                 "classes": dataset.classes,
             }, args.out)
+        else:
+            epochs_without_improvement += 1
+            if epochs_without_improvement >= args.patience:
+                print(f"early stopping at epoch {epoch} (no val F2 improvement in {args.patience} epochs)")
+                break
 
-    test_acc = accuracy(test_emb, test_labels)
-    print(f"test acc {test_acc:.3f} | best val acc {best_val_acc:.3f}")
+    head.load_state_dict(torch.load(args.out, map_location=device, weights_only=True)["head_state_dict"])
+    head.eval()
+    test_f2 = f2_score(test_emb, test_labels)
+    print(f"test F2 {test_f2:.3f} | best val F2 {best_val_f2:.3f}")
     print(f"final model saved to {args.out}")
 
 

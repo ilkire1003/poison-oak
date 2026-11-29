@@ -48,6 +48,9 @@ def make_guidance_callback(pipe, encoder, head, target_class, guidance_scale):
             pixels = pipe.vae.decode(latents / pipe.vae.config.scaling_factor).sample
             logit = classifier_logit(encoder, head, pixels, target_class)
             grad = torch.autograd.grad(logit, latents)[0]
+            # unnormalized grad + guidance_scale=40 blew latents out of the VAE's
+            # decodable range (neon-noise output); normalize direction before scaling
+            grad = grad / (grad.norm() + 1e-8)
         callback_kwargs["latents"] = (latents + guidance_scale * grad).detach()
         return callback_kwargs
     return callback
@@ -60,7 +63,7 @@ def main():
     ap.add_argument("--target-class", default="poison-oak")
     ap.add_argument("--per-class", type=int, default=2)
     ap.add_argument("--strength", type=float, default=0.4)
-    ap.add_argument("--guidance-scale", type=float, default=40.0)
+    ap.add_argument("--guidance-scale", type=float, default=2.0)
     ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--out-dir", default="media/diffusion")
     args = ap.parse_args()
