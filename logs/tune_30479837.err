@@ -1,0 +1,30 @@
+Loaded dependency [python3/3.11.9]: sqlite3/3.45.3
+Loaded dependency [python3/3.11.9]: gcc/12.3.0-binutils-2.40
+Loaded module: python3/3.11.9
+
+Loading python3/3.11.9
+  Loading requirement: sqlite3/3.45.3 gcc/12.3.0-binutils-2.40
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+[I 2026-11-30 10:30:26,089] A new study created in memory with name: no-name-bcd51ae5-0d4c-4ddc-a179-93e37638c48d
+[I 2026-11-30 10:38:45,564] Trial 0 finished with value: 0.724 and parameters: {'lr': 7.951246368114885e-05, 'weight_decay': 1.980513426359407e-06, 'temperature': 0.13791931664853357, 'batch_size': 128}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 10:44:30,820] Trial 1 finished with value: 0.608 and parameters: {'lr': 0.002076377013852219, 'weight_decay': 2.384703729027363e-05, 'temperature': 0.3052940909465781, 'batch_size': 128}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 10:50:35,237] Trial 2 finished with value: 0.258 and parameters: {'lr': 0.003027467772329775, 'weight_decay': 0.001673925784389853, 'temperature': 0.49110365212817675, 'batch_size': 64}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 11:06:48,375] Trial 3 finished with value: 0.513 and parameters: {'lr': 0.0009097266800886185, 'weight_decay': 0.009793001317565737, 'temperature': 0.1613780233205197, 'batch_size': 32}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 11:14:31,119] Trial 4 finished with value: 0.59 and parameters: {'lr': 2.2567050725555344e-05, 'weight_decay': 5.7340508584262564e-05, 'temperature': 0.10468393095287622, 'batch_size': 32}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 11:23:59,699] Trial 5 finished with value: 0.562 and parameters: {'lr': 1.012506415271989e-05, 'weight_decay': 0.00699999789160599, 'temperature': 0.42149597696377705, 'batch_size': 64}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 11:31:13,800] Trial 6 finished with value: 0.623 and parameters: {'lr': 0.00010502365925327658, 'weight_decay': 1.0568261460799158e-06, 'temperature': 0.46545195803419276, 'batch_size': 32}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 11:37:52,667] Trial 7 finished with value: 0.676 and parameters: {'lr': 0.00046170791997542473, 'weight_decay': 2.8017879942104963e-05, 'temperature': 0.17442644094615284, 'batch_size': 32}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 11:44:13,462] Trial 8 finished with value: 0.631 and parameters: {'lr': 0.0013812647853062006, 'weight_decay': 8.958587362215466e-06, 'temperature': 0.4924565837051878, 'batch_size': 128}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 11:54:26,133] Trial 9 finished with value: 0.117 and parameters: {'lr': 0.003571375462773477, 'weight_decay': 0.009920467531675692, 'temperature': 0.07166221141939917, 'batch_size': 64}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 12:02:33,887] Trial 10 finished with value: 0.68 and parameters: {'lr': 0.00011109296209145346, 'weight_decay': 1.5538899286655019e-06, 'temperature': 0.2729794776574437, 'batch_size': 128}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 12:12:26,986] Trial 11 finished with value: 0.724 and parameters: {'lr': 9.520635995061769e-05, 'weight_decay': 1.0404188085835672e-06, 'temperature': 0.2950065676087512, 'batch_size': 128}. Best is trial 0 with value: 0.724.
+[I 2026-11-30 12:22:01,192] Trial 12 finished with value: 0.734 and parameters: {'lr': 8.856029603000984e-05, 'weight_decay': 4.770215803058303e-06, 'temperature': 0.3068592456204825, 'batch_size': 128}. Best is trial 12 with value: 0.734.
+[I 2026-11-30 12:31:46,937] Trial 13 finished with value: 0.698 and parameters: {'lr': 3.653141964090033e-05, 'weight_decay': 6.120371620613914e-06, 'temperature': 0.2331014683287232, 'batch_size': 128}. Best is trial 12 with value: 0.734.
+[I 2026-11-30 12:38:42,670] Trial 14 finished with value: 0.689 and parameters: {'lr': 0.00028050118064780114, 'weight_decay': 0.0002917238775043411, 'temperature': 0.37920813432269607, 'batch_size': 128}. Best is trial 12 with value: 0.734.
+[I 2026-11-30 12:44:42,011] Trial 15 finished with value: 0.217 and parameters: {'lr': 0.008031841930894902, 'weight_decay': 3.866747527419305e-06, 'temperature': 0.3412178811320645, 'batch_size': 128}. Best is trial 12 with value: 0.734.
+[I 2026-11-30 12:51:34,807] Trial 16 finished with value: 0.663 and parameters: {'lr': 0.00026587306825639237, 'weight_decay': 0.00010124365775946531, 'temperature': 0.19814892094438236, 'batch_size': 128}. Best is trial 12 with value: 0.734.
+[I 2026-11-30 13:00:02,224] Trial 17 finished with value: 0.683 and parameters: {'lr': 4.654167853112436e-05, 'weight_decay': 4.275857760019179e-06, 'temperature': 0.13913754259017663, 'batch_size': 128}. Best is trial 12 with value: 0.734.
+[I 2026-11-30 13:09:53,055] Trial 18 finished with value: 0.625 and parameters: {'lr': 1.1206725965626807e-05, 'weight_decay': 1.3163306417617668e-05, 'temperature': 0.23973916316340393, 'batch_size': 128}. Best is trial 12 with value: 0.734.
+[I 2026-11-30 13:16:50,725] Trial 19 finished with value: 0.694 and parameters: {'lr': 0.0001669095432515302, 'weight_decay': 0.000255481964321986, 'temperature': 0.05205232335817975, 'batch_size': 64}. Best is trial 12 with value: 0.734.
