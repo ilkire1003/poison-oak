@@ -66,7 +66,7 @@ def main():
     # shortcut: direction is unit-normalized (see make_guidance_callback) so this is safe to
     # push higher than the old unnormalized scale; 6.0 is an untested guess, not a swept value --
     # revisit if counterfactuals are still subtle or the grid artifact gets worse
-    ap.add_argument("--guidance-scale", type=float, default=6.0)
+    ap.add_argument("--guidance-scale", type=float, default=10.0)
     ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--out-dir", default="media/diffusion")
     args = ap.parse_args()
