@@ -56,9 +56,11 @@ def supcon_loss(embeddings, labels, temperature=0.1):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-dir", default="data/raw")
-    ap.add_argument("--epochs", type=int, default=15)
+    ap.add_argument("--epochs", type=int, default=300)
+    ap.add_argument("--patience", type=int, default=15, help="stop after this many epochs with no val loss improvement")
     ap.add_argument("--batch-size", type=int, default=64)
-    ap.add_argument("--lr", type=float, default=3e-4)
+    ap.add_argument("--lr", type=float, default=1e-4)
+    ap.add_argument("--weight-decay", type=float, default=1e-4)
     ap.add_argument("--freeze-backbone", action="store_true")
     ap.add_argument("--out", default="models/encoder.pt")
     args = ap.parse_args()
@@ -82,9 +84,10 @@ def main():
 
     model = EncoderWithProjection(freeze_backbone=args.freeze_backbone).to(device)
     params = [p for p in model.parameters() if p.requires_grad]
-    optimizer = torch.optim.Adam(params, lr=args.lr)
+    optimizer = torch.optim.Adam(params, lr=args.lr, weight_decay=args.weight_decay)
 
     best_val_loss = float("inf")
+    epochs_without_improvement = 0
     for epoch in range(1, args.epochs + 1):
         model.train()
         train_loss, n_batches = 0.0, 0
@@ -112,7 +115,13 @@ def main():
         print(f"epoch {epoch}: train supcon loss {train_loss:.3f} | val supcon loss {val_loss:.3f}")
         if val_loss <= best_val_loss:
             best_val_loss = val_loss
+            epochs_without_improvement = 0
             torch.save({"state_dict": model.state_dict(), "classes": dataset.classes}, args.out)
+        else:
+            epochs_without_improvement += 1
+            if epochs_without_improvement >= args.patience:
+                print(f"early stopping at epoch {epoch} (no val loss improvement in {args.patience} epochs)")
+                break
 
     print(f"best encoder checkpoint saved to {args.out} (val supcon loss {best_val_loss:.3f})")
 
