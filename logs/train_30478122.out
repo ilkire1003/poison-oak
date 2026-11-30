@@ -1,0 +1,105 @@
+Job 30478122 started Mon Nov 30 03:37:12 CET 2026 on n-62-12-22
+cuda available: True NVIDIA A100-PCIE-40GB
+species                      role       usable research-grade photos (cc0/cc-by)
+Toxicodendron diversilobum   target     5685
+Rhus trilobata               lookalike  716
+Acer negundo                 lookalike  19783
+Rubus ursinus                lookalike  3402
+Vitis californica            lookalike  233
+  poison-oak: downloaded 600 images (0.0 MB)
+  skunkbush: downloaded 600 images (0.3 MB)
+  box-elder: downloaded 600 images (0.2 MB)
+  california-blackberry: downloaded 600 images (0.0 MB)
+  california-wild-grape: downloaded 409 images (0.0 MB)
+Total: 2809 images, 0.00 GB, manifest at data/manifest.csv
+device: cuda, freeze_backbone: False
+classes: ['box-elder', 'california-blackberry', 'california-wild-grape', 'poison-oak', 'skunkbush']
+epoch 1: train supcon loss 4.066 | val supcon loss 4.101
+epoch 2: train supcon loss 3.800 | val supcon loss 4.109
+epoch 3: train supcon loss 3.581 | val supcon loss 4.199
+epoch 4: train supcon loss 3.365 | val supcon loss 4.239
+epoch 5: train supcon loss 3.180 | val supcon loss 4.284
+epoch 6: train supcon loss 3.048 | val supcon loss 4.276
+epoch 7: train supcon loss 2.914 | val supcon loss 4.505
+epoch 8: train supcon loss 2.806 | val supcon loss 4.487
+epoch 9: train supcon loss 2.804 | val supcon loss 4.340
+epoch 10: train supcon loss 2.716 | val supcon loss 4.663
+epoch 11: train supcon loss 2.719 | val supcon loss 4.575
+epoch 12: train supcon loss 2.653 | val supcon loss 4.528
+epoch 13: train supcon loss 2.676 | val supcon loss 4.483
+epoch 14: train supcon loss 2.627 | val supcon loss 4.650
+epoch 15: train supcon loss 2.677 | val supcon loss 4.545
+best encoder checkpoint saved to models/encoder.pt (val supcon loss 4.101)
+device: cuda
+train/val/test sizes: 1982/421/421
+epoch 5: train loss 1.541 | val F2 0.465
+epoch 10: train loss 1.472 | val F2 0.481
+epoch 15: train loss 1.408 | val F2 0.489
+epoch 20: train loss 1.351 | val F2 0.490
+epoch 25: train loss 1.301 | val F2 0.492
+epoch 30: train loss 1.257 | val F2 0.503
+epoch 35: train loss 1.218 | val F2 0.518
+epoch 40: train loss 1.184 | val F2 0.531
+epoch 45: train loss 1.154 | val F2 0.543
+epoch 50: train loss 1.128 | val F2 0.544
+epoch 55: train loss 1.105 | val F2 0.555
+epoch 60: train loss 1.085 | val F2 0.559
+epoch 65: train loss 1.066 | val F2 0.567
+epoch 70: train loss 1.050 | val F2 0.567
+epoch 75: train loss 1.036 | val F2 0.578
+epoch 80: train loss 1.022 | val F2 0.580
+epoch 85: train loss 1.010 | val F2 0.586
+epoch 90: train loss 0.999 | val F2 0.592
+epoch 95: train loss 0.989 | val F2 0.596
+epoch 100: train loss 0.980 | val F2 0.596
+epoch 105: train loss 0.972 | val F2 0.600
+epoch 110: train loss 0.964 | val F2 0.603
+epoch 115: train loss 0.956 | val F2 0.601
+epoch 120: train loss 0.950 | val F2 0.604
+epoch 125: train loss 0.943 | val F2 0.608
+epoch 130: train loss 0.937 | val F2 0.603
+epoch 135: train loss 0.931 | val F2 0.603
+epoch 140: train loss 0.926 | val F2 0.609
+epoch 145: train loss 0.921 | val F2 0.611
+epoch 150: train loss 0.916 | val F2 0.608
+epoch 155: train loss 0.912 | val F2 0.608
+epoch 160: train loss 0.907 | val F2 0.605
+epoch 165: train loss 0.903 | val F2 0.605
+epoch 170: train loss 0.899 | val F2 0.607
+epoch 175: train loss 0.895 | val F2 0.607
+epoch 180: train loss 0.892 | val F2 0.609
+epoch 185: train loss 0.888 | val F2 0.612
+epoch 190: train loss 0.885 | val F2 0.616
+epoch 195: train loss 0.882 | val F2 0.616
+epoch 200: train loss 0.879 | val F2 0.618
+epoch 205: train loss 0.876 | val F2 0.623
+epoch 210: train loss 0.873 | val F2 0.623
+epoch 215: train loss 0.871 | val F2 0.623
+epoch 220: train loss 0.868 | val F2 0.621
+epoch 225: train loss 0.865 | val F2 0.623
+epoch 230: train loss 0.863 | val F2 0.623
+epoch 235: train loss 0.861 | val F2 0.621
+epoch 240: train loss 0.858 | val F2 0.621
+epoch 245: train loss 0.856 | val F2 0.623
+epoch 250: train loss 0.854 | val F2 0.625
+epoch 255: train loss 0.852 | val F2 0.623
+epoch 260: train loss 0.850 | val F2 0.621
+early stopping at epoch 264 (no val F2 improvement in 50 epochs)
+test F2 0.618 | best val F2 0.626
+final model saved to models/classifier_head.pt
+wrote media/gradcam/box-elder_0.png
+wrote media/gradcam/box-elder_1.png
+wrote media/gradcam/box-elder_2.png
+wrote media/gradcam/california-blackberry_0.png
+wrote media/gradcam/california-blackberry_1.png
+wrote media/gradcam/california-blackberry_2.png
+wrote media/gradcam/california-wild-grape_0.png
+wrote media/gradcam/california-wild-grape_1.png
+wrote media/gradcam/california-wild-grape_2.png
+wrote media/gradcam/poison-oak_0.png
+wrote media/gradcam/poison-oak_1.png
+wrote media/gradcam/poison-oak_2.png
+wrote media/gradcam/skunkbush_0.png
+wrote media/gradcam/skunkbush_1.png
+wrote media/gradcam/skunkbush_2.png
+Job finished Mon Nov 30 03:43:36 CET 2026
