@@ -61,6 +61,7 @@ def main():
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--lr", type=float, default=1e-4)
     ap.add_argument("--weight-decay", type=float, default=1e-4)
+    ap.add_argument("--temperature", type=float, default=0.1)
     ap.add_argument("--freeze-backbone", action="store_true")
     ap.add_argument("--out", default="models/encoder.pt")
     args = ap.parse_args()
@@ -94,7 +95,7 @@ def main():
         for images, labels in train_loader:
             images, labels = images.to(device), labels.to(device)
             embeddings = model(images)
-            loss = supcon_loss(embeddings, labels)
+            loss = supcon_loss(embeddings, labels, temperature=args.temperature)
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
@@ -108,7 +109,7 @@ def main():
             for images, labels in val_loader:
                 images, labels = images.to(device), labels.to(device)
                 embeddings = model(images)
-                val_loss += supcon_loss(embeddings, labels).item()
+                val_loss += supcon_loss(embeddings, labels, temperature=args.temperature).item()
                 n_val_batches += 1
         val_loss /= max(n_val_batches, 1)
 
