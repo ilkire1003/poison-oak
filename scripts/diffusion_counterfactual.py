@@ -63,10 +63,11 @@ def main():
     ap.add_argument("--target-class", default="poison-oak")
     ap.add_argument("--per-class", type=int, default=2)
     ap.add_argument("--strength", type=float, default=0.4)
-    # shortcut: direction is unit-normalized (see make_guidance_callback) so this is safe to
-    # push higher than the old unnormalized scale; 6.0 is an untested guess, not a swept value --
-    # revisit if counterfactuals are still subtle or the grid artifact gets worse
-    ap.add_argument("--guidance-scale", type=float, default=10.0)
+    # shortcut: direction is unit-normalized (see make_guidance_callback). 10.0 broke VAE
+    # coherence (fragmented/mosaic output) against the F2=0.618 checkpoint; backing off to 7.0
+    # now that the encoder/head are the tuned F2=0.734 pair, which should need less push for the
+    # same directional strength -- revisit if still subtle or artifacts return
+    ap.add_argument("--guidance-scale", type=float, default=7.0)
     ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--out-dir", default="media/diffusion")
     args = ap.parse_args()
