@@ -51,7 +51,13 @@ def make_guidance_callback(pipe, encoder, head, target_class, guidance_scale):
             # unnormalized grad + guidance_scale=40 blew latents out of the VAE's
             # decodable range (neon-noise output); normalize direction before scaling
             grad = grad / (grad.norm() + 1e-8)
-        callback_kwargs["latents"] = (latents + guidance_scale * grad).detach()
+        # a fixed-size push applied at every step overpowers the late, low-noise
+        # refinement steps (that's the mosaic/blotch artifacts at guidance_scale
+        # 7-10, not the scale itself) -- taper it to zero over the run so only
+        # early/mid steps (still deciding broad structure) get nudged
+        total_steps = len(pipe.scheduler.timesteps)
+        decay = 1.0 - _step_index / max(total_steps - 1, 1)
+        callback_kwargs["latents"] = (latents + guidance_scale * decay * grad).detach()
         return callback_kwargs
     return callback
 
@@ -63,10 +69,12 @@ def main():
     ap.add_argument("--target-class", default="poison-oak")
     ap.add_argument("--per-class", type=int, default=2)
     ap.add_argument("--strength", type=float, default=0.4)
-    # shortcut: direction is unit-normalized (see make_guidance_callback). 10.0 broke VAE
-    # coherence (fragmented/mosaic output) against the F2=0.618 checkpoint; backing off to 7.0
-    # now that the encoder/head are the tuned F2=0.734 pair, which should need less push for the
-    # same directional strength -- revisit if still subtle or artifacts return
+    # shortcut: direction is unit-normalized (see make_guidance_callback), and now
+    # decays to 0 over the run, so this is the *peak* push at step 0, not a constant.
+    # guidance_scale 7-10 without decay fragmented the image (mosaic/blotch artifacts)
+    # regardless of checkpoint -- the real cause was applying full strength through the
+    # low-noise refinement steps, now fixed by the decay; revisit this value only if the
+    # decayed version is too subtle to flip the classifier
     ap.add_argument("--guidance-scale", type=float, default=7.0)
     ap.add_argument("--steps", type=int, default=50)
     ap.add_argument("--out-dir", default="media/diffusion")
