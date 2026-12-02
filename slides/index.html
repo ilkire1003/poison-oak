@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Poison Oak ID Trainer</title>
+<style>
+  :root { --bg:#10140f; --fg:#eef3e9; --accent:#7fb53e; --dim:#9aa893; --panel:#1a2016; }
+  * { box-sizing: border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: 'Segoe UI', system-ui, sans-serif; overflow:hidden; }
+  .deck { height:100vh; width:100vw; position:relative; }
+  .slide { position:absolute; inset:0; display:none; flex-direction:column;
+    justify-content:center; padding:6vh 8vw; }
+  .slide.active { display:flex; }
+  h1 { font-size:3.2em; margin:0 0 .2em; color:var(--accent); }
+  h2 { font-size:2.2em; margin:0 0 .6em; color:var(--accent); }
+  .sub { color:var(--dim); font-size:1.3em; margin-bottom:1em; }
+  ul { font-size:1.4em; line-height:1.6; }
+  li { margin-bottom:.3em; }
+  .tag { display:inline-block; background:var(--panel); border:1px solid var(--accent);
+    color:var(--accent); padding:.15em .6em; border-radius:4px; font-size:.6em;
+    vertical-align:middle; margin-left:.5em; }
+  .row { display:flex; gap:2vw; align-items:flex-start; }
+  .col { flex:1; }
+  figure { margin:0; text-align:center; }
+  figure img { max-width:100%; max-height:52vh; border-radius:6px; border:1px solid #2a331f; }
+  figcaption { color:var(--dim); margin-top:.5em; font-size:1.1em; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2vw; }
+  .metric { font-size:4em; color:var(--accent); font-weight:700; }
+  .metric-label { color:var(--dim); font-size:1.2em; }
+  .footer { position:absolute; bottom:2vh; right:3vw; color:var(--dim); font-size:.9em; }
+  .progress { position:absolute; bottom:0; left:0; height:4px; background:var(--accent);
+    transition:width .2s; }
+  .note { color:var(--dim); font-size:1em; border-left:3px solid var(--accent);
+    padding-left:.8em; margin-top:1em; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <section class="slide active">
+    <h1>Poison Oak ID Trainer</h1>
+    <div class="sub">Teaching the eye to tell Pacific poison oak from its lookalikes</div>
+    <div class="note">Status update — build in progress, not a finished product</div>
+  </section>
+
+  <section class="slide">
+    <h2>The problem</h2>
+    <ul>
+      <li><i>Toxicodendron diversilobum</i> — Pacific poison oak — is hard to tell apart
+        from harmless lookalikes, especially young growth</li>
+      <li>Getting it wrong has a real physical cost</li>
+      <li>Goal isn't just "classify the plant" — it's teaching the human eye to see the
+        difference, without needing a phone in hand</li>
+      <li>Framed by the professor as <b>contrasting cases</b>: show what actually
+        distinguishes the two, not just a species label</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Approach</h2>
+    <div class="row">
+      <div class="col">
+        <ul>
+          <li><b>Dataset:</b> iNaturalist/GBIF — poison oak + 4 confusable lookalikes,
+            young and mature growth stages</li>
+          <li><b>Lookalikes:</b> box elder, skunkbush, California blackberry,
+            California wild grape</li>
+          <li><b>Model:</b> InfoNCE contrastive pretraining (hard negative = closest
+            lookalike per species) &rarr; classifier head on the embedding space</li>
+        </ul>
+      </div>
+      <div class="col" style="text-align:center">
+        <div class="metric">0.734</div>
+        <div class="metric-label">test F2, after Optuna hyperparameter search</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>The lookalikes<span class="tag">4 species</span></h2>
+    <ul>
+      <li><i>Acer negundo</i> — box elder</li>
+      <li><i>Rhus trilobata</i> — skunkbush</li>
+      <li><i>Rubus ursinus</i> — California blackberry</li>
+      <li><i>Vitis californica</i> — California wild grape, the closest visual match,
+        used as the hard negative for poison oak in contrastive training</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Explainability — Grad-CAM<span class="tag">done</span></h2>
+    <div class="row">
+      <div class="col">
+        <figure>
+          <img src="../media/gradcam/poison-oak_0.png">
+          <figcaption>Poison oak — model attention heatmap</figcaption>
+        </figure>
+      </div>
+      <div class="col">
+        <ul>
+          <li>Shows <b>where</b> the model is looking when it calls a leaf poison oak</li>
+          <li>Standard, cheap, fast for CNN-style classifiers</li>
+          <li>The explainability floor for this project — ships regardless of what
+            else lands</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Explainability — diffusion counterfactual<span class="tag">in progress</span></h2>
+    <ul>
+      <li>Nudges a lookalike's embedding across the decision boundary into
+        "poison oak" territory</li>
+      <li>Shows <b>what minimal visual change</b> would flip the call — the most
+        direct realization of "contrasting cases"</li>
+      <li>Most novel, least certain piece of the project — by design, it's allowed
+        to fail without blocking the rest (Grad-CAM is the floor)</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <h2>Diffusion counterfactual — clean results</h2>
+    <div class="row">
+      <div class="col">
+        <figure>
+          <img src="../media/demo/skunkbush.png">
+          <figcaption>skunkbush &rarr; poison oak (original | Grad-CAM | counterfactual)</figcaption>
+        </figure>
+      </div>
+      <div class="col">
+        <figure>
+          <img src="../media/demo/california-blackberry.png">
+          <figcaption>blackberry &rarr; poison oak (original | Grad-CAM | counterfactual)</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h2>Diffusion counterfactual — still debugging</h2>
+    <figure>
+      <img src="../media/demo/box-elder.png">
+      <figcaption>box elder &rarr; poison oak</figcaption>
+    </figure>
+    <div class="note">Dense/busy backgrounds still produce blotchy, incoherent patches.
+      Root cause found: guidance push was fixed-magnitude across the whole denoising
+      schedule; fix decays it to zero on later steps. Three of four species are now
+      clean — box elder isn't there yet.</div>
+  </section>
+
+  <section class="slide">
+    <h2>Status &amp; next steps</h2>
+    <div class="row">
+      <div class="col">
+        <b style="color:var(--accent)">Done</b>
+        <ul>
+          <li>Dataset pipeline (iNaturalist/GBIF)</li>
+          <li>Contrastive encoder + classifier head — F2 0.734</li>
+          <li>Grad-CAM explainability</li>
+          <li>Diffusion counterfactual — 3/4 species clean</li>
+        </ul>
+      </div>
+      <div class="col">
+        <b style="color:var(--accent)">Next</b>
+        <ul>
+          <li>Finish diffusion fix for dense-background cases</li>
+          <li>Quiz app — practice + test mode, installable PWA</li>
+          <li>Hardcoded per-image explanations tied to the visual cue</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <h1>Questions</h1>
+  </section>
+
+  <div class="progress" id="progress"></div>
+  <div class="footer" id="counter"></div>
+</div>
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let i = 0;
+  function show(n) {
+    slides[i].classList.remove('active');
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides[i].classList.add('active');
+    document.getElementById('counter').textContent = (i+1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = (100*(i+1)/slides.length) + '%';
+  }
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)) show(i+1);
+    if (['ArrowLeft','ArrowUp','PageUp'].includes(e.key)) show(i-1);
+    if (e.key === 'f') document.documentElement.requestFullscreen?.();
+  });
+  document.addEventListener('click', e => { if (e.clientX > window.innerWidth/2) show(i+1); else show(i-1); });
+  show(0);
+</script>
+</body>
+</html>
